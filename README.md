@@ -2,9 +2,9 @@
 
 An ocean survival game on a drowned alien world. Your ship goes down on day one, and how deep you can go is up to you. It plays in your browser, on phone and PC.
 
-**Website and trailer:** https://ghostlygamer8856-glitch.github.io/cragwild/
+**Website and trailer:** https://d3stiny334.github.io/cragwild/
 
-**Play it:** https://ghostlygamer8856-glitch.github.io/cragwild/play/
+**Play it:** https://d3stiny334.github.io/cragwild/play/
 
 Created by D3stiny. [Instagram](https://www.instagram.com/d3stiny334) and [TikTok](https://www.tiktok.com/@d3stiny334)
 
