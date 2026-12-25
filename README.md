@@ -1,6 +1,6 @@
 # Cragwild
 
-A voxel survival game about climbing, digging and going too deep. It plays in your browser, on phone and PC.
+An ocean survival game on a drowned alien world. Your ship goes down on day one, and how deep you can go is up to you. It plays in your browser, on phone and PC.
 
 **Website and trailer:** https://ghostlygamer8856-glitch.github.io/cragwild/
 
