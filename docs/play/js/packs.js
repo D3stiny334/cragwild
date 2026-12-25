@@ -1,0 +1,1 @@
+import{sea as o}from"./pack_sea.js?v=1a1e52c9";import{isles as r}from"./pack_isles.js?v=1a1e52c9";import{sky as m}from"./pack_sky.js?v=1a1e52c9";import{town as t}from"./pack_town.js?v=1a1e52c9";import{magic as i}from"./pack_magic.js?v=1a1e52c9";import{kraken as p}from"./pack_kraken.js?v=1a1e52c9";export const PACKS=[o,r,m,t,i,p];
