@@ -199,7 +199,7 @@ void main(){vec3 n=normalize(vN),c=vCol.rgb;float rough=.75,em=max(vCol.a,0.),k=
   if(k>6.5){float st=step(.5,fract((L.x+L.y+L.z*.6)*5.));c=mix(c,vec3(.035,.04,.055),st);}
   c*=.86+.2*w2;rough=.3+.22*w1;float gr=flt*smoothstep(.012,.004,abs(d-.045))*step(.16,min(vSz.x+vSz.y,vSz.y+vSz.z));c*=1.-.62*gr;                          // groove round the plate
   float rv=length(e-vec2(.09));if(flt>.5&&min(e.x+d,e.y+d)<.5&&max(vSz.x,vSz.z)>.4){c=mix(c,vec3(.62,.66,.7),smoothstep(.024,.018,rv));c*=1.-.6*smoothstep(.034,.028,rv)*smoothstep(.02,.026,rv);if(rv<.02)rough=.2;}   // bolt in each corner
-  float ch=max(1.-flt,smoothstep(.03,.0,d)*flt)*smoothstep(.42,.62,w1)+smoothstep(.89,.93,vn(L.xz*13.+L.y*9.+sd))*.5;c=mix(c,vec3(.55,.58,.62)*(.7+.5*w1),min(ch,1.)*.85);rough=mix(rough,.22,min(ch,1.));       // paint knocked off the edges
+  float m0=min(D.x,min(D.y,D.z)),m2=D.x+D.y+D.z-m0-max(D.x,max(D.y,D.z));float ch=max((1.-flt)*smoothstep(.1,.04,m2),smoothstep(.03,.0,d)*flt)*smoothstep(.42,.62,w1)+smoothstep(.89,.93,vn(L.xz*13.+L.y*9.+sd))*.5;c=mix(c,vec3(.55,.58,.62)*(.7+.5*w1),min(ch,1.)*.85);rough=mix(rough,.22,min(ch,1.));       // paint knocked off the edges
   c*=1.-.34*smoothstep(.25,-.5,vO.y)*(.4+.6*w2);}
  else if(k<1.5){c*=.82+.3*vn(uv*vec2(9.,22.)+vCol.rg*40.);}                         // fur
  else if(k<2.5){vec2 q=uv*6.;q.x+=mod(floor(q.y),2.)*.5;vec2 f=fract(q)-vec2(.5,.2);c*=.72+.4*smoothstep(.55,.2,length(f));rough=.45;}   // plates
@@ -371,6 +371,7 @@ void main(){if(gl_FragCoord.z>TX(uDepth,gl_FragCoord.xy/uRes).r)discard;vec3 e=u
  else c*=em*(.35+1.6*run);
  o=vec4(c*att*vE.y*nr,1.);
 #else
+ if(p>6.5){vec3 a=abs(vO);float hi=max(a.x,max(a.y,a.z)),lo=min(a.x,min(a.y,a.z)),m=a.x+a.y+a.z-hi-lo,w=fwidth(m)*1.6+.0004,ed=smoothstep(w,0.,.5-m),sc=pow(.5+.5*sin(vP.y*5.-uTime*6.),12.);o=vec4(c*(ed*(1.1+em)+.14+sc*.8+rim*.35),clamp(ed*.85+.07+sc*.3+rim*.12,0.,1.)*vE.y*smoothstep(.5,2.,d));return;}
  if(p<.5)c*=.15+em;
  else if(p<1.5){float pit=smoothstep(.34,.5,a2),cr=smoothstep(.035,.0,abs(a1-.5));c*=(.04+em*.36)*(.2+.8*pit)*(.45+1.*a3)*(1.-.7*cr)*(.12+.88*df)+rim*.12;c+=vec3(.3,1.,.88)*(pu*(.3+.4*a2)+cr*.03);}
  else if(p<4.5)c*=em*(.7+2.2*run);
