@@ -14,4 +14,4 @@ This repository only holds the built game that the website serves. © 2026 D3sti
 
 Rendering uses [three.js](https://threejs.org) (MIT). Fonts: Londrina Solid and Barlow (Open Font License).
 
-Some deep-sea sounds are heavily processed versions of a humpback whale song recorded in Glacier Bay by the National Park Service (Chris Gabriele, 2020, public domain), and CC0 effects by [OpenGameArt](https://opengameart.org) authors.
+Some deep-sea sounds are heavily processed versions of a humpback whale song recorded in Glacier Bay by the National Park Service (Chris Gabriele, 2020, public domain), and CC0 effects by [Kenney](https://kenney.nl) and [OpenGameArt](https://opengameart.org) authors.

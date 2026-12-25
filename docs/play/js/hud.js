@@ -1,8 +1,9 @@
-import{skin as a}from"./sheet.js?v=ff580349";a(`
+import{skin as t}from"./sheet.js?v=73bd2700";t(`
 body #base{bottom:max(4px,calc(var(--sb) - 16px));width:min(420px,calc(100vw - 20px))}
 body #hot{margin:0;padding:0;gap:4px;background:none;clip-path:none}
 body #hot .slot{background:rgba(8,44,60,.5);box-shadow:inset 0 0 0 1px rgba(150,236,255,.22)}body #hot .slot.full{background:rgba(8,44,60,.72)}body #hot .slot.on{transform:translateY(-3px);background:linear-gradient(rgba(255,208,140,.92),rgba(255,169,63,.92))}body #hot .slot b{font-size:13px}
 body #held{margin-bottom:5px;font-size:14px}
+#cross::before{content:"";position:absolute;inset:-9px;opacity:0;transform:rotate(45deg);background:linear-gradient(#fff,#fff) 50% 0/2.5px 7px no-repeat,linear-gradient(#fff,#fff) 50% 100%/2.5px 7px no-repeat,linear-gradient(#fff,#fff) 0 50%/7px 2.5px no-repeat,linear-gradient(#fff,#fff) 100% 50%/7px 2.5px no-repeat}#cross.got::before{animation:got .22s ease-out}#cross.got.big::before{animation:got .34s ease-out;filter:sepia(1) saturate(9) hue-rotate(-28deg)}@keyframes got{0%{opacity:1;inset:-14px}100%{opacity:0;inset:-7px}}
 /* fingers and thumbs */
 .touch #tb .tbn{background:rgba(6,40,54,.3);box-shadow:inset 0 0 0 1.5px rgba(190,242,255,.42);font-size:13.5px;text-shadow:0 1px 3px rgba(0,16,24,.95)}.touch #tb #bhit{box-shadow:inset 0 0 0 2px rgba(255,150,84,.85)}.touch #tb .tbn.on{background:rgba(255,178,92,.85);text-shadow:none}
 .touch #bbag,.touch #bpause,.touch #bview{background:rgba(6,40,54,.5)!important;height:44px!important;font-size:13.5px!important}.touch #tb #bbag{box-shadow:inset 0 -2px 0 #ee7a3c}
