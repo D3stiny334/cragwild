@@ -204,9 +204,14 @@ void main(){vec4 t;vec2 uv0=vUV;if(vLay==FALLL)uv0.y+=uTime*.7;if(vLay==LAVAL)uv
  finish(vP,alb,n,rough,tr,m.w,vSk,bl,ao);}`,w=t+`in vec3 position; in vec3 normal; in vec4 iA,iB,iC,iD,iE; uniform mat4 viewMatrix,projectionMatrix; out vec3 vP,vN,vO,vOn; flat out vec4 vCol; flat out vec4 vLit; flat out float vHeld; flat out vec3 vSz;
 void main(){vec3 s=vec3(length(iA.xyz),length(iB.xyz),length(iC.xyz));vSz=s;mat3 m=mat3(iA.xyz,iB.xyz,iC.xyz);vec3 p=m*position+vec3(iA.w,iB.w,iC.w);vO=position;vOn=normal;vN=normalize(m*(normal/(s*s+1e-6)));vP=p;vCol=iD;vLit=iE;
  vHeld=iE.w>=500.?1.:0.;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);if(vHeld>.5)gl_Position.z=(gl_Position.z/gl_Position.w*.04-.95)*gl_Position.w;}`,T=t+f+r+`in vec3 vP,vN,vO,vOn; flat in vec4 vCol; flat in vec4 vLit; flat in float vHeld; flat in vec3 vSz; uniform sampler2DArray uAlb,uNrm;
-void main(){vec3 n=normalize(vN),c=vCol.rgb;float rough=.75,em=max(vCol.a,0.),k=vHeld>.5?vLit.w-500.:vLit.w,tr=0.;
+void main(){vec3 n=normalize(vN),c=vCol.rgb;float rough=.75,em=max(vCol.a,0.),k=vHeld>.5?vLit.w-500.:vLit.w,tr=0.,lz=vLit.z;
  vec3 o=vO+.5,a=abs(vOn);vec2 uv=a.y>.6?o.xz:a.x>.6?o.zy:o.xy;
- if(k>=9.5){float ly=floor(k-10.+.004),cr=floor(fract(k-10.+.004)*64.+.1);if(cr>.5){cr-=1.;uv=(uv+vec2(mod(cr,4.),floor(cr*.25)))*.25;}vec4 t=texture(uAlb,vec3(uv,ly));if(cr<.5&&fract(k-10.+.004)<.01){if(t.a<.5)discard;}else t.rgb*=mix(.5,1.,step(.5,t.a));c=t.rgb*vCol.rgb;vec4 m=texture(uNrm,vec3(uv,ly));rough=m.z;em=max(em,m.w);}
+ if(k>=9.5){float ly=floor(k-10.+.001),cr=floor(fract(k-10.+.001)*128.);
+  // a chip off a block: cr says which part of the block it was, so every face carries on that block's own picture, ends and all
+  if(cr>.5){cr-=1.;lz=0.;float z=vLit.z-64.,tp=floor(z/8.),fl=z-tp*8.,q=mod(fl,4.)>.5?3.:4.;vec3 w=(o+vec3(mod(cr,q),mod(floor(cr/q),q),floor(cr/(q*q))))/q;uv=a.y>.6?w.xz:a.x>.6?w.zy:w.xy;if(a.y>.6)ly=tp;
+   vec4 t=texture(uAlb,vec3(uv,ly));c=t.rgb*mix(.55,1.,step(.4,t.a))*vCol.rgb;vec4 m=texture(uNrm,vec3(uv,ly));rough=m.z;em=max(em,m.w);if(fl>3.5||ly<.5){float g=vn(vP.xz*.045)*.65+vn(vP.xz*.17)*.35;c*=mix(vec3(.84,.93,.88),vec3(1.13,1.06,.86),g);if(fl>3.5)tr=.75;}
+   vec3 p1=dFdx(vP),p2=dFdy(vP);vec2 t1=dFdx(uv),t2=dFdy(uv),nn=m.xy*2.-1.;float dt=t1.x*t2.y-t2.x*t1.y;if(abs(dt)>1e-12){vec3 T=(p1*t2.y-p2*t1.y)*sign(dt),B=(p2*t1.x-p1*t2.x)*sign(dt);float lt=length(T),lb=length(B);if(lt>1e-9&&lb>1e-9)n=normalize(n*sqrt(max(1.-dot(nn,nn),.05))+T/lt*nn.x+B/lb*nn.y);}}
+  else{vec4 t=texture(uAlb,vec3(uv,ly));if(t.a<.5)discard;c=t.rgb*vCol.rgb;vec4 m=texture(uNrm,vec3(uv,ly));rough=m.z;em=max(em,m.w);}}
  else if(k<.5){}
  else if(k>6.15&&k<6.29){vec3 D=(.5-abs(vO))*vSz;vec2 e=a.y>.6?D.xz:a.x>.6?D.zy:D.xy;float d=min(e.x,e.y),flt=step(.93,max(a.x,max(a.y,a.z))),big=step(.3,min(vSz.x+vSz.y,vSz.y+vSz.z)-.2);c*=.97+.05*vn(uv*3.+vCol.rg*9.);c*=1.-.2*flt*big*smoothstep(.016,.004,abs(d-.07));c=mix(c,min(c*1.18+.05,vec3(1.)),smoothstep(.035,.0,d)*flt*.7);c*=1.-.12*smoothstep(.1,-.5,vO.y);rough=k>6.225?.16:.36;}
  else if(k>6.1&&k<6.9){vec3 L=vO*vSz,D=(.5-abs(vO))*vSz;float flt=step(.93,max(a.x,max(a.y,a.z)));vec2 e=a.y>.6?D.xz:a.x>.6?D.zy:D.xy;float d=min(e.x,e.y),sd=dot(vCol.rgb,vec3(17.,31.,53.))+dot(vSz,vec3(3.1,7.7,5.3)),w1=vn(L.xy*21.+L.zx*17.+sd),w2=vn(L.zy*7.+L.x*5.+sd);
@@ -225,7 +230,7 @@ void main(){vec3 n=normalize(vN),c=vCol.rgb;float rough=.75,em=max(vCol.a,0.),k=
  else if(k<8.5){rough=.6;c*=.9+.2*vn(uv*40.);}                                          // rubber
  else if(k<8.9){vec2 q=abs(uv-.5);float d=max(q.x,q.y);c*=d>.36?1.12:d>.27?(fract((uv.x+uv.y)*8.)<.5?1.25:.35):d>.12?.42:.16;rough=.3;}                  // sucker: rim, teeth, cup
  else if(k<9.5){float z=vLit.z+.5,s=floor((z-floor(z))*97.);vec2 q=floor(uv*6.);float h=h12(q+s*7.3),g=h12(q*1.7+s*3.1+4.),w=smoothstep(.5,.8,(.5+.5*sin(uTime*(1.1+2.6*h)+g*44.))*step(.52,g));c*=.72+.5*h;float l=w*min(1.,em*2.2);c=mix(c,LC[int(z)],l);em*=w;rough=.42;}   // skin whose pixels light up
- float l=vLit.y;finish(vP,c,n,rough,tr,em,vLit.x,LC[int(vLit.z+.5)]*pow(l,2.3)*2.3,1.);}`,q=t+l+`in uvec2 aData; uniform mat4 modelMatrix,viewMatrix,projectionMatrix; out vec2 vUV; flat out uint vLay; flat out uint vCon;
+ float l=vLit.y;finish(vP,c,n,rough,tr,em,vLit.x,LC[int(lz+.5)]*pow(l,2.3)*2.3,1.);}`,q=t+l+`in uvec2 aData; uniform mat4 modelMatrix,viewMatrix,projectionMatrix; out vec2 vUV; flat out uint vLay; flat out uint vCon;
 void main(){uint a=aData.x,b=aData.y;vCon=b>>28u;vec3 p=vec3(float(a&511u),float(a>>18u&4095u),float(a>>9u&511u))/16.+modelMatrix[3].xyz;uint f=b>>8u&7u,k=b>>24u&3u;vLay=b&255u;vUV=f==6u?vec2(k==1u||k==2u?1.:0.,k>1u?1.:0.):f<2u?p.zy:f<4u?p.xz:p.xy;p=sway(p,b>>26u&3u);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,k=`precision highp float; precision highp sampler2DArray; in vec2 vUV; flat in uint vLay; flat in uint vCon; uniform sampler2DArray uAlb; out vec4 o; ${p} void main(){
 #ifdef CUT
  vec2 uv0=vUV;if(ISPANE){float ins;uv0=pane(vUV,vCon,ins);if(ins>.5)discard;}if(textureLod(uAlb,vec3(uv0,float(vLay)),1.).a<.45)discard;
@@ -294,12 +299,12 @@ vec3 skyPx(vec3 d,vec2 t,vec2 fc){if(d.y<0.&&uTide.y>0.)return farSea(d);vec3 c=
  if(uTide.y>0.)c=giant(d,c,nt,up);
  vec4 cl=TX(uClouds,t);return c*cl.a+cl.rgb;}
 #endif
-`,N=e+o+x+"void main(){o=vec4(min(skyPx(rayD(vT),vT,gl_FragCoord.xy),vec3(60)),1.);}",R=e+o+m.replace(c,"").replace("uniform vec4 uDynP",x.replace("uniform sampler3D uN3;","")+"uniform vec4 uDynP")+a+`uniform sampler2D uGA,uGN,uGL,uAO,uGI; uniform float uAOon;
+`,P=e+o+x+"void main(){o=vec4(min(skyPx(rayD(vT),vT,gl_FragCoord.xy),vec3(60)),1.);}",N=e+o+m.replace(c,"").replace("uniform vec4 uDynP",x.replace("uniform sampler3D uN3;","")+"uniform vec4 uDynP")+a+`uniform sampler2D uGA,uGN,uGL,uAO,uGI; uniform float uAOon;
 void main(){ivec2 ip=ivec2(gl_FragCoord.xy);float z=texelFetch(uDepth,ip,0).r;if(z>=1.){o=vec4(min(skyPx(rayD(vT),vT,gl_FragCoord.xy),vec3(60)),1.);return;}
  vec4 A=texelFetch(uGA,ip,0),N=texelFetch(uGN,ip,0),L=texelFetch(uGL,ip,0);vec3 p=wpos(vT,z);float ao=1.;
  if(uAOon>.5){vec2 s=1./vec2(textureSize(uAO,0));float w=0.;ao=0.;for(int j=-1;j<3;j++)for(int i=-1;i<3;i++){ao+=TX(uAO,vT+(vec2(i,j)-.5)*s).r;w+=1.;}ao/=w;}
  if(uRT>.5&&z>.06){vec2 gs=vec2(textureSize(uGI,0)),g=vT*gs-.5,f=fract(g);ivec2 b=ivec2(floor(g));float d=distance(p,uCam),w=1e-4;vec3 s=TX(uGI,vT).rgb*1e-4;for(int i=0;i<4;i++){ivec2 q=ivec2(i&1,i>>1);vec4 h=texelFetch(uGI,clamp(b+q,ivec2(0),ivec2(gs)-1),0);float k=(q.x==1?f.x:1.-f.x)*(q.y==1?f.y:1.-f.y)*exp(-abs(h.a-d)*8./(d*.12+.4))+1e-5;s+=h.rgb*k;w+=k;}gGI=vec4(s/w,1.);ao=mix(1.,ao,.5);}
- o=vec4(min(shade(p,A.rgb*A.rgb,octD(N.xy),N.z,N.w,A.a,L.a,L.rgb*L.rgb*2.4,ao,gl_FragCoord.xy),vec3(60)),1.);}`,P=e+o+i+c+a+v+`uniform sampler2D uGN,uGL,uHist; uniform mat4 uPVP; uniform float uFrame; uniform vec3 uPCam;
+ o=vec4(min(shade(p,A.rgb*A.rgb,octD(N.xy),N.z,N.w,A.a,L.a,L.rgb*L.rgb*2.4,ao,gl_FragCoord.xy),vec3(60)),1.);}`,R=e+o+i+c+a+v+`uniform sampler2D uGN,uGL,uHist; uniform mat4 uPVP; uniform float uFrame; uniform vec3 uPCam;
 void main(){ivec2 ds=textureSize(uDepth,0),ip=min(ivec2(vT*vec2(ds)),ds-1);float z=texelFetch(uDepth,ip,0).r;if(z>=1.||z<.06){o=vec4(0,0,0,1e4);return;}
  vec2 t2=(vec2(ip)+.5)/vec2(ds);vec3 p=wpos(t2,z),n=octD(texelFetch(uGN,ip,0).xy);float d=distance(p,uCam),sky=texelFetch(uGL,ip,0).a;vec4 q=uPVP*vec4(p,1.);vec2 pt=q.xy/q.w*.5+.5;vec4 h=TX(uHist,pt);float pd=distance(p,uPCam);
  bool ok=q.w>0.&&all(greaterThan(pt,vec2(0)))&&all(lessThan(pt,vec2(1)))&&abs(h.a-pd)<.05*pd+.12;int N=ok?GIN:GIN*4;vec3 c=vec3(0),t=normalize(abs(n.y)<.9?cross(n,vec3(0,1,0)):cross(n,vec3(1,0,0))),b=cross(n,t);
@@ -421,4 +426,4 @@ void main(){if(gl_FragCoord.z>TX(uDepth,gl_FragCoord.xy/uRes).r)discard;float u=
  vec3 q=vec3(u*4.1*vS+30.,y*6.4,2.);float t=TX(uN3,q*.11).r,vn=pow(1.-abs(TX(uN3,q*.05+t*.05).r*2.-1.),16.)+.6*pow(1.-abs(TX(uN3,q*.12).r*2.-1.),18.);
  vec3 c=mix(vec3(.5,.62,.6),vec3(.72,.76,.68),t)*(.55+.75*t);c=mix(c,vec3(.06,.2,.27),min(vn,1.)*.75);c*=(.025+.95*df*df)*ao;c+=vec3(.55,.8,.8)*pow(max(dot(reflect(-l,n),v),0.),28.)*.3*ao;c+=vec3(.08,.6,.56)*rim*.4*ao+vec3(.05,.5,.48)*vn*.07*ao;
  c*=1.-.985*max(h,k*k);if(inside)c=vec3(.24,.012,.03)*(.1+df)*(.4+t);c+=vec3(.25,1.,.9)*smoothstep(.035,.0,u)*uFp.y*(.35+.4*sin(uTime*9.+y*14.));
- o=vec4(c*exp(-d*vec3(.0082,.0030,.0040)),clamp(uFp.z,0.,1.)*murk(vP));}`;export const S={SHAFTF:U,SIMF:O,GLASSF:ce,GHV:te,GHF:oe,FACEV:ae,FACEF:ie,PANOF:L,TERV:g,TERF:z,BOXV:w,BOXF:T,SHTV:q,SHTF:k,SHBV:C,FSV:F,SKYF:D,CLOUDF:A,SKYBG:N,LIGHTF:R,GIF:P,DNF:X,AOF:B,COPYF:E,WATV:M,WATF:V,VLF:I,DOWNF:H,UPF:j,EXPF:_,DOFF:Y,MBF:W,FINF:K,FXF:Q,SELV:Z,SELF:$,RAINV:J,RAINF:ee};
+ o=vec4(c*exp(-d*vec3(.0082,.0030,.0040)),clamp(uFp.z,0.,1.)*murk(vP));}`;export const S={SHAFTF:U,SIMF:O,GLASSF:ce,GHV:te,GHF:oe,FACEV:ae,FACEF:ie,PANOF:L,TERV:g,TERF:z,BOXV:w,BOXF:T,SHTV:q,SHTF:k,SHBV:C,FSV:F,SKYF:D,CLOUDF:A,SKYBG:P,LIGHTF:N,GIF:R,DNF:X,AOF:B,COPYF:E,WATV:M,WATF:V,VLF:I,DOWNF:H,UPF:j,EXPF:_,DOFF:Y,MBF:W,FINF:K,FXF:Q,SELV:Z,SELF:$,RAINV:J,RAINF:ee};
