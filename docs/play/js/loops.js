@@ -1,0 +1,2 @@
+/*! Cragwild. (c) 2026 D3stiny. All rights reserved. No license to copy, re-host or reuse. https://d3stiny334.github.io/cragwild/terms.html */
+export const LOOPS={abyss:{start:.06,end:130.06},danger:{start:.06,end:101.8782},deep:{start:.074,end:130.9831},drift:{start:.06,end:118.2418},ice:{start:.06,end:109.1509},menu:{start:.0545,end:113.7388},night:{start:.0589,end:120.0589},reef:{start:.06,end:129.2908},shore:{start:.0468,end:111.4754},story:{start:.0613,end:116.818}};

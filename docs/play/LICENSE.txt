@@ -11,4 +11,4 @@ Being able to see these files does not give you permission to reuse them. No ope
 Full terms: https://d3stiny334.github.io/cragwild/terms.html
 Contact: @d3stiny334 on Instagram and TikTok
 
-Parts made by others stay under their own licenses: three.js (MIT), Londrina Solid and Barlow (Open Font License), a whale recording by the National Park Service (public domain), and CC0 sound effects by Kenney and OpenGameArt authors. See lib/licenses.txt.
+Parts made by others stay under their own licenses: three.js (MIT), Londrina Solid and Barlow (Open Font License), a whale recording by the National Park Service (public domain), and CC0 instrument and sound recordings by Versilian Studios, Kenney, OpenGameArt and Freesound authors. See lib/licenses.txt.
