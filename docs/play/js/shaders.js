@@ -273,7 +273,7 @@ ${k}
 void main(){vec3 n=normalize(vN),c=vCol.rgb;float rough=.75,em=max(vCol.a,0.),k=vHeld>.5?vLit.w-500.:vLit.w,tr=0.,lz=vLit.z;
  vec3 o=vO+.5,a=abs(vOn);vec2 uv=a.y>.6?o.xz:a.x>.6?o.zy:o.xy;
  // what it is covered in: hide, fur, cloth, rot. Laid along each part, sharp up close, worn along the edges
- if(k>99.5)k=100.-k;
+ if(k>399.5)k=400.-k;
  if(k<-29.5)mach(-k,c,n,rough,em);
  else if(k<-.5){float q=-k,mt=floor(q+.001),si=floor((q-mt)*10.+.5),ts=si<4.5?si<.5?.2:si<1.5?.3:si<2.5?.45:si<3.5?.65:.9:si<5.5?1.3:si<6.5?1.9:si<7.5?2.8:si<8.5?4.5:8.;vec3 L=vO*vSz;vec2 w=a.y>.6?L.xz:a.x>.6?L.zy:L.xy,z=a.y>.6?vSz.xz:a.x>.6?vSz.zy:vSz.xy;bool sw=z.x>z.y*1.15;vec2 t=(sw?w.yx:w)*vec2(1.,-1.);float sd=fract(dot(vCol.rgb,vec3(7.1,3.7,5.3))+dot(vSz,vec3(3.3,1.9,2.7)));t=t/ts+vec2(sd,sd*5.3);
   vec3 tc=texture(uSkC,vec3(t,mt-1.)).rgb,tn=texture(uSkN,vec3(t,mt-1.)).rgb;float lf=vn(t*2.3+sd*9.)*.6+vn(t*5.1)*.4;c=c*tc*2.*(.84+.32*lf);rough=tn.z;
