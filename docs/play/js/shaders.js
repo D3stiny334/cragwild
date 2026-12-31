@@ -127,7 +127,7 @@ vec3 shade(vec3 p,vec3 alb,vec3 n,float rough,float trans,float emis,float sky,v
  c+=L*ndl*min(D*fr*.25/max(nv,.1),8.);
  if(rough<.6){float fe=.04+.6*pow(1.-nv,5.);vec3 R=reflect(-V,n);R.y=abs(R.y);vec3 rr=skyLut(R)*sk;
 #ifdef DEFERRED
- if(uRT>.5&&rough<.45){vec3 hp,hn;vec4 hm;if(trace(p+n*.05,reflect(-V,n),56,hp,hn,hm))rr=voxLit(hp,hn,hm,max(sky,.1));fe=max(fe,.12);}
+ if(uRT>.5&&rough<.45&&!inB(p)){vec3 hp,hn;vec4 hm;if(trace(p+n*.05,reflect(-V,n),56,hp,hn,hm))rr=voxLit(hp,hn,hm,max(sky,.1));fe=max(fe,.12);}
 #endif
  c+=rr*fe*(1.-rough*1.6)*ao;}
  return c+alb*emis*emis*5.5;}
