@@ -1,2 +1,2 @@
 /*! Cragwild. (c) 2026 D3stiny. All rights reserved. No license to copy, re-host or reuse. https://d3stiny334.github.io/cragwild/terms.html */
-import{TEX as s}from"./blocks.js?v=c870a8f7";import{paintOne as r}from"./textures.js?v=c870a8f7";typeof document>"u"&&(self.onmessage=o=>{const[t,e]=o.data,f=new Uint8Array(e*e*4),n=new Uint8Array(e*e*4);r(s[t],e,f,n,0),self.postMessage([t,f,n],[f.buffer,n.buffer])}),typeof document>"u"&&self.postMessage([-1]);
+import{TEX as s}from"./blocks.js?v=96297d8a";import{paintOne as r}from"./textures.js?v=96297d8a";typeof document>"u"&&(self.onmessage=o=>{const[t,e]=o.data,f=new Uint8Array(e*e*4),n=new Uint8Array(e*e*4);r(s[t],e,f,n,0),self.postMessage([t,f,n],[f.buffer,n.buffer])}),typeof document>"u"&&self.postMessage([-1]);
