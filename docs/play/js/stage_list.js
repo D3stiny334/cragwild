@@ -1,2 +1,2 @@
 /*! Cragwild. (c) 2026 D3stiny. All rights reserved. No license to copy, re-host or reuse. https://d3stiny334.github.io/cragwild/terms.html */
-import"./boss_gen.js?v=9f6c2328";import"./scenes_gen.js?v=9f6c2328";
+import"./boss_gen.js?v=d8c0fbcc";import"./scenes_gen.js?v=d8c0fbcc";
